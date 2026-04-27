@@ -1,0 +1,9 @@
+URL Manipulation
+http://localhost/CSC3800P2T1/memberInfo2T1.php?memberno=10001
+
+SQL Injection
+Case 1 Payload
+Selva' #
+
+Case 2 Payload
+' OR 1=1 #

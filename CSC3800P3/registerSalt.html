@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+    <script>
+        function validate() {
+            let letters = /^[A-Za-z]+$/;
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let email = document.getElementById("email").value;
+            if (!fname.match(letters)) {
+                alert("First name must contain letters only");
+                return false;
+            }
+            if (!lname.match(letters)) {
+                alert("Last name must contain letters only");
+                return false;
+            }
+            let atPos = email.lastIndexOf("@");
+            if (atPos === -1) {
+                alert("Invalid email format");
+                return false;
+            }
+            let domain = email.substring(atPos).toLowerCase();
+            if (domain !== "@uncp.edu") {
+                alert("Email must be a UNCP email");
+                return false;
+            }
+            return true;
+        }
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const msg = params.get("msg");
+            if (msg) {
+                document.getElementById("msg").textContent = msg;
+            }
+        }
+    </script>
+</head>
+ <style>
+        /* Center the Textbox */
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        flex-direction: column;
+    }
+</style>
+<body>
+    <h1>Registration Page</h1>
+    <p id="msg" style="color:red;">
+        If you already have an account, <a href="loginSalt.html">login here</a>
+    </p>
+    <form action="registerSalt.php" method="post" onsubmit="return validate()">
+        <table border="1">
+            <tr>
+                <td>First Name:</td>
+                <td><input type="text" id="fname" name="fname" required></td>
+            </tr>
+            <tr>
+                <td>Last Name:</td>
+                <td><input type="text" id="lname" name="lname" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" id="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="username" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <td>Deposit:</td>
+                <td><input type="number" name="deposit" required></td>
+            </tr>
+            <tr>
+                <td><input type="submit" value="Register"></td>
+                <td><input type="reset" value="Reset"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

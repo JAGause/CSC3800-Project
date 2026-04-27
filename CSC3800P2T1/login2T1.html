@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Center the Textbox */
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        flex-direction: column;
+    }
+</style>
+    <title>Login Page</title>
+
+    <script>
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const msg = params.get("msg");
+            const error = params.get("error");
+
+            if (msg) {
+                document.getElementById("msg").textContent = msg;
+            }
+
+            if (error) {
+                document.getElementById("error").textContent = error;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Login Page</h1>
+
+    <p id="error" style="color:red;"></p>
+
+    <form action="login2T1.php" method="post">
+        <table border="1">
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="uName" required></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="pw" required></td>
+            </tr>
+
+            <tr>
+                <td><input type="submit" value="Login"></td>
+                <td><input type="reset" value="Reset"></td>
+            </tr>
+        </table>
+    </form>
+
+    <hr>
+
+    <p id="msg">
+        If you are new, <a href="register.html">register here</a>
+    </p>
+
+</body>
+</html>
